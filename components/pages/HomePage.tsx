@@ -108,7 +108,7 @@ export default function HomePage() {
         <div
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105"
           style={{
-            backgroundImage: 'url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2232&auto=format&fit=crop")',
+            backgroundImage: 'url("/kantor-desa-nogosari.webp")',
           }}
         >
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/35" />
