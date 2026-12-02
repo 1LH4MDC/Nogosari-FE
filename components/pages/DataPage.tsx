@@ -217,6 +217,9 @@ export default function DataPage() {
         </motion.div>
 
         {/* 3. Posyandu Breakdown Grid */}
+        <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 mb-4">
+          Rincian Posyandu per Dusun
+        </h2>
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredList.length === 0 ? (

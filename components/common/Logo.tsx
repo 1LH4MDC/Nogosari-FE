@@ -8,9 +8,10 @@ interface LogoProps {
   className?: string;
   iconClassName?: string;
   size?: number;
+  priority?: boolean;
 }
 
-export default function Logo({ size = 44, className = "h-11 w-11", iconClassName = "h-6 w-6" }: LogoProps) {
+export default function Logo({ size = 44, className = "h-11 w-11", iconClassName = "h-6 w-6", priority = false }: LogoProps) {
   const [imageError, setImageError] = useState(false);
 
   if (imageError) {
@@ -30,7 +31,7 @@ export default function Logo({ size = 44, className = "h-11 w-11", iconClassName
         height={size}
         className="object-contain w-full h-full"
         onError={() => setImageError(true)}
-        priority
+        priority={priority}
       />
     </div>
   );

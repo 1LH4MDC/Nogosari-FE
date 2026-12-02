@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import {
-  CheckCircle2, Download, Leaf, Home, ShieldAlert, Radio, MapPin, BookOpen, Layers
+  CheckCircle2, Download, Leaf, ShieldAlert, Radio, MapPin, BookOpen, Layers
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -91,7 +92,7 @@ const limaSiPrograms: ProgramData[] = [
       icon: 'map',
     },
     mediaType: 'shelter',
-    imageSrc: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop',
+    imageSrc: '/si-larung.webp',
   },
   {
     id: 'si-tanggap',
@@ -110,7 +111,7 @@ const limaSiPrograms: ProgramData[] = [
       icon: 'radio',
     },
     mediaType: 'sensor',
-    imageSrc: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2026&auto=format&fit=crop',
+    imageSrc: '/si-tanggap.webp',
   },
 ];
 
@@ -250,9 +251,12 @@ export default function LayananPage() {
                     {/* Real Image Card (SI-Kencana & SI-Care) */}
                     {program.mediaType === 'image' && (
                       <div className="relative w-full rounded-xl overflow-hidden bg-white flex items-center justify-center p-2">
-                        <img
-                          src={program.imageSrc}
-                          alt={program.title}
+                        <Image
+                          src={program.imageSrc!}
+                          alt={`Ilustrasi program ${program.title}: ${program.subtitle}`}
+                          width={1024}
+                          height={575}
+                          sizes="(max-width: 1024px) 100vw, 50vw"
                           className="w-full h-auto object-contain max-h-[360px] rounded-lg"
                         />
                       </div>
@@ -292,10 +296,12 @@ export default function LayananPage() {
                     {/* Media Type 4 & 5: Image Shelter / Sensor (SI-Larung, SI-Tanggap) */}
                     {(program.mediaType === 'shelter' || program.mediaType === 'sensor') && (
                       <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-gray-100">
-                        <img
-                          src={program.imageSrc}
-                          alt={program.title}
-                          className="object-cover w-full h-full rounded-xl"
+                        <Image
+                          src={program.imageSrc!}
+                          alt={`Ilustrasi program ${program.title}: ${program.subtitle}`}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover rounded-xl"
                         />
                       </div>
                     )}

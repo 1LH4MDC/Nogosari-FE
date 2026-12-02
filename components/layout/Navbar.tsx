@@ -48,7 +48,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3.5 group">
-          <Logo size={44} className="h-11 w-11 shrink-0" />
+          <Logo size={44} className="h-11 w-11 shrink-0" priority />
           <div className="flex flex-col">
             <span className="text-base font-bold leading-tight text-[#1e3a8a]">
               Desa Nogosari Tanggap Bencana

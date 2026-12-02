@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Droplet,
   CheckCircle2,
@@ -105,12 +106,15 @@ export default function HomePage() {
       {/* 1. Hero Section (Above the Fold) */}
       <section className="relative min-h-screen md:h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Background Image & Overlay */}
-        <div
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105"
-          style={{
-            backgroundImage: 'url("/kantor-desa-nogosari.webp")',
-          }}
-        >
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <Image
+            src="/kantor-desa-nogosari.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/35" />
         </div>
 
@@ -175,10 +179,10 @@ export default function HomePage() {
                     </div>
 
                     <div>
-                      <h4 className="font-extrabold text-xs sm:text-sm text-gray-900 group-hover:text-blue-600 transition-colors flex items-center justify-between leading-snug">
+                      <h3 className="font-extrabold text-xs sm:text-sm text-gray-900 group-hover:text-blue-600 transition-colors flex items-center justify-between leading-snug">
                         <span>{item.name}</span>
                         <ChevronRight className="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-blue-600 hidden sm:block shrink-0" />
-                      </h4>
+                      </h3>
                       <p className="text-[10px] sm:text-[11px] text-gray-500 mt-1 leading-tight line-clamp-2">
                         {item.desc}
                       </p>
@@ -326,10 +330,10 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="text-center pt-6"
           >
-            <div className="flex items-center justify-center gap-3 text-2xl sm:text-3xl font-extrabold text-[#1e3a8a] mb-8">
+            <h2 className="flex items-center justify-center gap-3 text-2xl sm:text-3xl font-extrabold text-[#1e3a8a] mb-8">
               <PhoneCall className="h-7 w-7 text-blue-700 shrink-0" />
               <span>Kontak Darurat</span>
-            </div>
+            </h2>
 
             <div className="flex flex-wrap items-center justify-center gap-4 max-w-4xl mx-auto">
               {emergencyContacts.map((contact, idx) => (
